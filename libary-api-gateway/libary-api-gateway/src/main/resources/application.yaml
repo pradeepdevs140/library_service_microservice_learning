@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: libary-api-gateway
+
+cloud:
+  gateway:
+    discovery:
+      locator:
+        enabled: true
+        lower-case-service-id: true
+
+    routes:
+      - id: user-service
+        uri: lb://user-service
+        predicates:
+          - Path=/api/users/**
+        filters:
+          - RewritePath=/api/users/(?<segment>.*), /api/users/${segment}
+
+      - id: book-service
+        uri: lb://book-service
+        predicates:
+          - Path=/api/books/**
+        filters:
+          - RewritePath=/api/books/(?<segment>.*), /api/books/${segment}
+
+      - id: borrowing-service
+        uri: lb://borrowing-service
+        predicates:
+          - Path=/api/borrow/**
+        filters:
+          - RewritePath=/api/borrow/(?<segment>.*), /api/borrow/${segment}
+
+      - id: notification-service
+        uri: lb://notification-service
+        predicates:
+          - Path=/api/notifications/**
+        filters:
+          - RewritePath=/api/notifications/(?<segment>.*), /api/notifications/${segment}
+
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+  instance:
+    prefer-ip-address: true
