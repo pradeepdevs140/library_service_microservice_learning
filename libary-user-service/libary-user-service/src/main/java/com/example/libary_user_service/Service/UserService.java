@@ -46,6 +46,10 @@ public class UserService {
 		User savedUser = userRepo.save(user);
 		return  convertToDTO(savedUser);
 	}
+	public UserDTO getProfileInfo(String email) {
+		User user= userRepo.findByEmail(email).orElseThrow(()-> new RuntimeException("User not Found!"));
+		return convertToDTO(user);
+	}
 	
 	public UserDTO convertToDTO(User user) {
 		UserDTO response = new UserDTO();

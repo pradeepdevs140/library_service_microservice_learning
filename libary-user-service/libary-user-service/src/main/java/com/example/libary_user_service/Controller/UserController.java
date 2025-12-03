@@ -45,7 +45,7 @@ public class UserController {
 	}
 	@GetMapping("/getprofile")
 	public ResponseEntity<UserDTO> getUserInfo(Authentication authentication){
-		UserDTO response = userService.getProfileInfo(authentication);
+		UserDTO response = userService.getProfileInfo(authentication.getName());
 		return ResponseEntity.ok(response);
 	}
 	
